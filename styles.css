@@ -215,6 +215,8 @@ h3 { font-weight: 700; }
 .package-time { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 4px; font-size: 13.5px; color: var(--muted); }
 .package-time .icon { width: 15px; height: 15px; }
 .package[aria-checked="true"] .package-time { color: var(--dark-muted); }
+.package-note { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--ink-2); }
+.package[aria-checked="true"] .package-note { background: rgba(123,155,255,0.14); color: #D3D9DE; }
 .checklist-label { margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .package[aria-checked="true"] .checklist-label { color: var(--accent-text-dark); }
 .checklist { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
@@ -430,7 +432,8 @@ h3 { font-weight: 700; }
   font-family: var(--font-display); font-size: 17px; font-weight: 700;
 }
 .booking-form legend .step-badge { width: 26px; height: 26px; font-size: 13px; }
-.booking-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.booking-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); min-width: 0; }
+.booking-form input, .booking-form select, .booking-form textarea { width: 100%; min-width: 0; max-width: 100%; }
 .booking-form .full { grid-column: 1 / -1; }
 .form-addons { font-size: 14.5px; color: var(--ink-2); padding: 12px 14px; border-radius: 12px; background: var(--tint); }
 .form-addons-label { font-weight: 600; margin-right: 6px; }

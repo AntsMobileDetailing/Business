@@ -35,7 +35,7 @@ const estimateField = document.getElementById('estimate-field');
 const formAddonsText = document.getElementById('form-addons-text');
 let currentPackage = null;
 
-const money = (lo, hi) => (lo === hi ? `$${lo}` : `$${lo}–${hi}`);
+const money = (lo, hi) => (lo === hi ? `$${lo}` : `$${lo}–$${hi}`);
 
 // Recalculate the estimate card and the hidden booking-form fields
 function updateEstimate() {
@@ -63,7 +63,8 @@ function updateEstimate() {
   let total;
   if (pkg.dataset.amount) {
     const base = Number(pkg.dataset.amount);
-    total = money(base + lo, base + hi);
+    const baseMax = Number(pkg.dataset.amountMax || pkg.dataset.amount);
+    total = money(base + lo, baseMax + hi);
   } else {
     total = chosen.length ? `Quote + ${money(lo, hi)}` : 'Quote';
   }

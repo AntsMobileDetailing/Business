@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612021912">
+  <link rel="stylesheet" href="styles.css?v=202612021917">
 </head>
 <body>
   <!-- Shared icons -->
@@ -108,7 +108,7 @@
         <div class="center">
           <p class="kicker"><span class="dot"></span>Pricing &amp; packages</p>
           <h2>Simple, upfront pricing</h2>
-          <p class="section-intro">Pick a package, add any extras, and see your estimate before you book. Paint correction and ceramic coating are quoted once we see your vehicle.</p>
+          <p class="section-intro">Pick a package, add any extras, and see your estimate before you book. Paint correction and ceramic coating show a price range. Your exact price depends on vehicle size and paint condition.</p>
         </div>
 
         <div class="price-bar">
@@ -204,25 +204,54 @@
                 </span>
                 </span>
               </button>
-              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Paint correction" data-price="Quote" data-amount="" data-service="Paint correction — quote">
-                <span class="package-top"><span class="package-name">Paint correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
-                <span class="package-desc">Bring back gloss and clarity to tired paint.</span>
-                <span class="package-price"><small>Price</small> Quote</span>
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Paint correction — 1-step" data-price="$200–$350" data-amount="200" data-amount-max="350" data-service="Paint correction — 1-step — $200–$350">
+                <span class="package-top"><span class="package-name">Paint correction — 1-step</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">A single machine polish that clears light swirls and haze and brings back gloss.</span>
+                <span class="package-price"><small>Price</small> $200–$350</span>
+                <span class="package-time">By vehicle size and paint condition</span>
                 <span class="checklist">
-                  <span><svg class="icon"><use href="#i-check"/></svg>Machine polish to remove swirls and light scratches</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>One-step machine polish</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Removes light swirls and haze</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Restores gloss and clarity</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Priced by vehicle size and paint condition</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Finished with a protective wax</span>
                 </span>
               </button>
-              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Ceramic coating" data-price="Quote" data-amount="" data-service="Ceramic coating — quote">
-                <span class="package-top"><span class="package-name">Ceramic coating</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
-                <span class="package-desc">Long-lasting protection that keeps your paint glossy and easier to clean.</span>
-                <span class="package-price"><small>Price</small> Quote</span>
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Paint correction — 2-step" data-price="$350–$550" data-amount="350" data-amount-max="550" data-service="Paint correction — 2-step — $350–$550">
+                <span class="package-top"><span class="package-name">Paint correction — 2-step</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">A cutting compound followed by a finishing polish for heavier swirls and light scratches.</span>
+                <span class="package-price"><small>Price</small> $350–$550</span>
+                <span class="package-time">By vehicle size and paint condition</span>
                 <span class="checklist">
-                  <span><svg class="icon"><use href="#i-check"/></svg>Paint washed and decontaminated first</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Compound to remove heavier swirls and light scratches</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Finishing polish for full gloss and clarity</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Deeper correction than a 1-step</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Finished with a protective wax</span>
+                </span>
+              </button>
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Ceramic coating + 1-step correction" data-price="$450–$700" data-amount="450" data-amount-max="700" data-service="Ceramic coating + 1-step correction — $450–$700">
+                <span class="package-top"><span class="package-name">Ceramic coating + 1-step correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">Ceramic coating over a 1-step paint correction. Best for paint that only has light swirls.</span>
+                <span class="package-price"><small>Price</small> $450–$700</span>
+                <span class="package-time">By vehicle size and paint condition</span>
+                <span class="package-note">Ceramic coating needs a 1-step or 2-step paint correction first. It's included in this package.</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Wash and paint decontamination</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>1-step paint correction</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Ceramic coating applied to the paint</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Water beads and rinses off more easily</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Priced by vehicle size and paint condition</span>
+                </span>
+              </button>
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Ceramic coating + 2-step correction" data-price="$650–$950" data-amount="650" data-amount-max="950" data-service="Ceramic coating + 2-step correction — $650–$950">
+                <span class="package-top"><span class="package-name">Ceramic coating + 2-step correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">Ceramic coating over a 2-step paint correction. Best for paint with heavier swirls or light scratches.</span>
+                <span class="package-price"><small>Price</small> $650–$950</span>
+                <span class="package-time">By vehicle size and paint condition</span>
+                <span class="package-note">Ceramic coating needs a 1-step or 2-step paint correction first. It's included in this package.</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Wash and paint decontamination</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>2-step paint correction</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Ceramic coating applied to the paint</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Water beads and rinses off more easily</span>
                 </span>
               </button>
             </div>
@@ -630,8 +659,10 @@
                 <option>Standard detail — $115</option>
                 <option>Exterior Detail — $35</option>
                 <option>Maintenance package — $75</option>
-                <option>Paint correction — quote</option>
-                <option>Ceramic coating — quote</option>
+                <option>Paint correction — 1-step — $200–$350</option>
+                <option>Paint correction — 2-step — $350–$550</option>
+                <option>Ceramic coating + 1-step correction — $450–$700</option>
+                <option>Ceramic coating + 2-step correction — $650–$950</option>
               </select>
             </label>
             <label class="full" id="last-detail-wrap" hidden>Date of your last detail with us<input type="date" name="Last detail date" id="last-detail"></label>
@@ -702,7 +733,7 @@
           </details>
           <details>
             <summary>How much does paint correction cost?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-            <p>Paint correction is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Request a quote with the booking form.</p>
+            <p>A 1-step correction runs $200–$350 and a 2-step correction $350–$550, depending on vehicle size and paint condition. Both are finished with a protective wax. We confirm the exact price when we see your vehicle.</p>
           </details>
           <details>
             <summary>What is the maintenance package?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
@@ -710,7 +741,7 @@
           </details>
           <details>
             <summary>Do you offer ceramic coating?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-            <p>Yes. Ceramic coating is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Choose Ceramic coating in the booking form to request a quote.</p>
+            <p>Yes. Ceramic coating needs a 1-step or 2-step paint correction first, so our packages include it: $450–$700 with a 1-step correction, or $650–$950 with a 2-step correction, depending on vehicle size and paint condition.</p>
           </details>
           <details>
             <summary>How long does a full detail take?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
@@ -777,6 +808,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=202612021912"></script>
+  <script src="main.js?v=202612021917"></script>
 </body>
 </html>
