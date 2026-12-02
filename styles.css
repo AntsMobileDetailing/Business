@@ -171,8 +171,9 @@ h3 { font-weight: 700; }
 }
 
 .packages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-.package { grid-column: span 2; }
+.package { grid-column: span 3; }
 .package-wide { grid-column: 1 / -1; }
+.package-half { grid-column: span 3; }
 .checklist-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
 .checklist-col { display: flex; flex-direction: column; gap: 10px; }
 .package {
@@ -504,7 +505,7 @@ h3 { font-weight: 700; }
 @media (max-width: 720px) {
   .section { padding: 72px 0; }
   .packages { grid-template-columns: 1fr; }
-  .package, .package-wide { grid-column: auto; }
+  .package, .package-wide, .package-half { grid-column: auto; }
   .checklist-cols { grid-template-columns: 1fr; }
   .hero-inner { padding-top: 72px; padding-bottom: 72px; }
   .hero::after { background: linear-gradient(0deg, rgba(10,12,15,0.94) 0%, rgba(10,12,15,0.7) 60%, rgba(10,12,15,0.45) 100%); }
