@@ -20,6 +20,11 @@ dateInput.min = today.toISOString().slice(0, 10);
 
 // Package picker: selecting a package updates the summary card and the booking form
 const packages = [...document.querySelectorAll('.package')];
+const services = [...document.querySelectorAll('.service')];
+const lastDetailWrap = document.getElementById('last-detail-wrap');
+const lastDetailInput = document.getElementById('last-detail');
+const maintNote = document.getElementById('maint-note');
+let currentCat = 'detail';
 const addons = [...document.querySelectorAll('.addon input')];
 const sumName = document.getElementById('sum-name');
 const sumPrice = document.getElementById('sum-price');
@@ -71,28 +76,69 @@ function updateEstimate() {
   estimateField.value = total;
 }
 
+// Step 1: a service shows only its own packages
+function selectService(cat, keepPackage) {
+  currentCat = cat;
+  services.forEach((s) => {
+    const on = s.dataset.cat === cat;
+    s.setAttribute('aria-checked', String(on));
+    s.tabIndex = on ? 0 : -1;
+  });
+  packages.forEach((p) => { p.hidden = p.dataset.cat !== cat; });
+  if (!keepPackage && (!currentPackage || currentPackage.dataset.cat !== cat)) {
+    selectPackage(packages.find((p) => p.dataset.cat === cat));
+  }
+}
+services.forEach((s, i) => {
+  s.addEventListener('click', () => selectService(s.dataset.cat));
+  s.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = services[(i + step + services.length) % services.length];
+    selectService(next.dataset.cat);
+    next.focus();
+  });
+});
+
+// Maintenance package needs the date of the last detail
+const isMaintenance = () => serviceSelect.value.startsWith('Maintenance');
+function syncMaintenance() {
+  const on = isMaintenance();
+  lastDetailWrap.hidden = !on;
+  maintNote.hidden = !on;
+  lastDetailInput.required = on;
+  if (!on) lastDetailInput.removeAttribute('aria-invalid');
+}
+lastDetailInput.max = today.toISOString().slice(0, 10);
+
 function selectPackage(pkg) {
   currentPackage = pkg;
+  if (pkg.dataset.cat !== currentCat) selectService(pkg.dataset.cat, true);
   packages.forEach((p) => {
     p.setAttribute('aria-checked', String(p === pkg));
     p.tabIndex = p === pkg ? 0 : -1;
   });
   serviceSelect.value = pkg.dataset.service;
+  syncMaintenance();
   updateEstimate();
 }
 addons.forEach((a) => a.addEventListener('change', updateEstimate));
-packages.forEach((pkg, i) => {
+packages.forEach((pkg) => {
   pkg.addEventListener('click', () => selectPackage(pkg));
   // Arrow keys move between packages, like native radio buttons
   pkg.addEventListener('keydown', (e) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
-    const next = packages[(i + step + packages.length) % packages.length];
+    const shown = packages.filter((p) => !p.hidden);
+    const at = shown.indexOf(pkg);
+    const next = shown[(at + step + shown.length) % shown.length];
     selectPackage(next);
     next.focus();
   });
 });
+selectService('detail', true);
 selectPackage(packages.find((p) => p.getAttribute('aria-checked') === 'true') || packages[0]);
 
 // Keep the picker in sync if someone changes the service in the form directly
@@ -125,6 +171,22 @@ form.addEventListener('submit', async (event) => {
     showError('Please fill in the highlighted fields.');
     invalid[0].focus();
     return;
+  }
+
+  // Maintenance: the visit has to fall within 2 months of the last detail
+  if (isMaintenance()) {
+    const last = new Date(lastDetailInput.value + 'T00:00:00');
+    const visit = new Date(dateInput.value + 'T00:00:00');
+    const limit = new Date(last);
+    limit.setMonth(limit.getMonth() + 2);
+    if (visit > limit) {
+      lastDetailInput.setAttribute('aria-invalid', 'true');
+      dateInput.setAttribute('aria-invalid', 'true');
+      const by = limit.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' });
+      showError(`The maintenance package has to be booked within 2 months of your last detail, so by ${by}. Pick an earlier date or choose another package.`);
+      dateInput.focus();
+      return;
+    }
   }
 
   const data = Object.fromEntries(new FormData(form));

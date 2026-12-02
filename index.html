@@ -118,9 +118,25 @@
 
         <div class="builder">
           <div>
-            <div class="step-head"><span class="step-badge">1</span><div><h3>Choose your package</h3><p>Tap a package to select it.</p></div></div>
+            <div class="step-head"><span class="step-badge">1</span><div><h3>Choose your service</h3><p>Pick a service to see its packages.</p></div></div>
+            <div class="services" role="radiogroup" aria-label="Services">
+              <button type="button" class="service" role="radio" aria-checked="true" data-cat="detail">
+                <span class="service-text"><span class="service-name">Mobile Detailing</span><span class="service-desc">Interior, exterior and full details</span></span>
+                <span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="service" role="radio" aria-checked="false" data-cat="paint">
+                <span class="service-text"><span class="service-name">Paint Correction &amp; Ceramic Coating</span><span class="service-desc">Restore and protect your paint, quoted per vehicle</span></span>
+                <span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="service" role="radio" aria-checked="false" data-cat="maint">
+                <span class="service-text"><span class="service-name">Maintenance</span><span class="service-desc">$75 upkeep detail for returning customers</span></span>
+                <span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+
+            <div class="step-head step-head-gap"><span class="step-badge">2</span><div><h3>Choose your package</h3><p>Tap a package to build your estimate.</p></div></div>
             <div class="packages" role="radiogroup" aria-label="Packages">
-              <button type="button" class="package package-wide" role="radio" aria-checked="true" data-name="Full Detail" data-price="$150" data-amount="150" data-service="Full Detail — $150">
+              <button type="button" class="package package-wide" role="radio" aria-checked="true" data-cat="detail" data-name="Full Detail" data-price="$150" data-amount="150" data-service="Full Detail — $150">
                 <span class="tag">Most popular</span>
                 <span class="package-top"><span class="package-name">Full Detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">Complete detail — steam-cleaned inside, hand-washed, decontaminated and protected outside.</span>
@@ -155,7 +171,7 @@
                 </span>
                 </span>
               </button>
-              <button type="button" class="package" role="radio" aria-checked="false" data-name="Standard detail" data-price="$115" data-amount="115" data-service="Standard detail — $115">
+              <button type="button" class="package" role="radio" aria-checked="false" data-cat="detail" data-name="Standard detail" data-price="$115" data-amount="115" data-service="Standard detail — $115">
                 <span class="package-top"><span class="package-name">Standard detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">A hand wash plus a full interior clean-up.</span>
                 <span class="package-price"><small>Price</small> $115</span>
@@ -166,7 +182,7 @@
                   <span><svg class="icon"><use href="#i-check"/></svg>Windows inside and out</span>
                 </span>
               </button>
-              <button type="button" class="package" role="radio" aria-checked="false" data-name="Exterior Detail" data-price="$35" data-amount="35" data-service="Exterior Detail — $35">
+              <button type="button" class="package" role="radio" aria-checked="false" data-cat="detail" data-name="Exterior Detail" data-price="$35" data-amount="35" data-service="Exterior Detail — $35">
                 <span class="package-top"><span class="package-name">Exterior Detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">A thorough hand wash that gets the wheels, tires and glass too.</span>
                 <span class="package-price"><small>Price</small> $35</span>
@@ -179,7 +195,18 @@
                   <span><svg class="icon"><use href="#i-check"/></svg>Final quality inspection</span>
                 </span>
               </button>
-              <button type="button" class="package package-half" role="radio" aria-checked="false" data-name="Paint correction" data-price="Quote" data-amount="" data-service="Paint correction — quote">
+              <button type="button" class="package package-wide" role="radio" aria-checked="false" data-cat="maint" data-name="Maintenance package" data-price="$75" data-amount="75" data-service="Maintenance package — $75">
+                <span class="tag">Returning customers</span>
+                <span class="package-top"><span class="package-name">Maintenance package</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">A maintenance detail for existing customers that keeps your vehicle looking like it did after its last detail with us.</span>
+                <span class="package-price"><small>Price</small> $75</span>
+                <span class="checklist-label">Requirements</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Your vehicle has been detailed by us at least once</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Booked within 2 months of your last detail</span>
+                </span>
+              </button>
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Paint correction" data-price="Quote" data-amount="" data-service="Paint correction — quote">
                 <span class="package-top"><span class="package-name">Paint correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">Bring back gloss and clarity to tired paint.</span>
                 <span class="package-price"><small>Price</small> Quote</span>
@@ -189,7 +216,7 @@
                   <span><svg class="icon"><use href="#i-check"/></svg>Priced by vehicle size and paint condition</span>
                 </span>
               </button>
-              <button type="button" class="package package-half" role="radio" aria-checked="false" data-name="Ceramic coating" data-price="Quote" data-amount="" data-service="Ceramic coating — quote">
+              <button type="button" class="package package-half" role="radio" aria-checked="false" data-cat="paint" data-name="Ceramic coating" data-price="Quote" data-amount="" data-service="Ceramic coating — quote">
                 <span class="package-top"><span class="package-name">Ceramic coating</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">Long-lasting protection that keeps your paint glossy and easier to clean.</span>
                 <span class="package-price"><small>Price</small> Quote</span>
@@ -202,7 +229,7 @@
               </button>
             </div>
 
-            <div class="step-head step-head-gap"><span class="step-badge">2</span><div><h3>Add your upgrades</h3><p>Tap any extras. Your estimate updates as you go.</p></div></div>
+            <div class="step-head step-head-gap"><span class="step-badge">3</span><div><h3>Add your upgrades</h3><p>Tap any extras. Your estimate updates as you go.</p></div></div>
             <fieldset class="addons">
               <legend class="addon-group">Interior add-ons</legend>
               <div class="addon-list">
@@ -604,10 +631,13 @@
                 <option selected>Full Detail — $150</option>
                 <option>Standard detail — $115</option>
                 <option>Exterior Detail — $35</option>
+                <option>Maintenance package — $75</option>
                 <option>Paint correction — quote</option>
                 <option>Ceramic coating — quote</option>
               </select>
             </label>
+            <label class="full" id="last-detail-wrap" hidden>Date of your last detail with us<input type="date" name="Last detail date" id="last-detail"></label>
+            <p class="full form-note" id="maint-note" hidden>The maintenance package is for vehicles we've detailed before, booked within 2 months of that detail.</p>
             <div class="full form-addons">
               <span class="form-addons-label">Add-ons</span>
               <span id="form-addons-text">None</span> · <a href="#pricing">Change</a>
@@ -677,6 +707,10 @@
             <p>Paint correction is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Request a quote with the booking form.</p>
           </details>
           <details>
+            <summary>What is the maintenance package?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>A $75 maintenance detail for existing customers. Your vehicle needs to have been detailed by us at least once, and the maintenance detail has to be booked within 2 months of that last detail.</p>
+          </details>
+          <details>
             <summary>Do you offer ceramic coating?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
             <p>Yes. Ceramic coating is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Choose Ceramic coating in the booking form to request a quote.</p>
           </details>
@@ -726,6 +760,7 @@
           <li><a href="#pricing">Full Detail</a></li>
           <li><a href="#pricing">Standard detail</a></li>
           <li><a href="#pricing">Exterior Detail</a></li>
+          <li><a href="#pricing">Maintenance package</a></li>
           <li><a href="#pricing">Paint correction</a></li>
           <li><a href="#pricing">Ceramic coating</a></li>
         </ul>
