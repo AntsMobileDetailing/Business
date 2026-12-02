@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ant's Mobile Detailing · Plainview, Texas</title>
   <meta name="description" content="Mobile car washes, full details and paint correction. We come to you anywhere within about 60 miles of Plainview, Texas.">
+  <meta property="og:title" content="Ant's Mobile Detailing · Plainview, Texas">
+  <meta property="og:description" content="Showroom shine, without leaving your driveway. Book a mobile detail today.">
+  <meta property="og:image" content="media/logo-chrome.png">
+  <meta name="theme-color" content="#0E1114">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
@@ -13,11 +19,12 @@
 <body>
   <header class="site-header container">
     <a href="#top" class="brand">
-      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></svg>
+      <img src="media/logo-badge.png" alt="" width="48" height="48">
       Ant's Mobile Detailing
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#work">Our work</a>
       <a href="#how">How it works</a>
       <a href="#area">Service area</a>
       <a href="#book" class="btn btn-primary btn-sm">Book a detail</a>
@@ -35,7 +42,9 @@
           <a href="tel:+18062926554" class="btn btn-outline">Call or text (806) 292-6554</a>
         </div>
       </div>
-      <div class="hero-media placeholder">[Your best before/after photo goes here]</div>
+      <div class="hero-media">
+        <img src="media/mercedes-exterior.jpg" alt="Gray Mercedes-Benz sedan, freshly detailed, parked in a lot" width="1200" height="1600">
+      </div>
     </section>
 
     <section id="services" class="band">
@@ -51,6 +60,7 @@
               <li>Wheels and tires cleaned</li>
               <li>Windows cleaned</li>
             </ul>
+            <a href="#book" class="card-link" data-service="Basic wash — $35">Book this</a>
           </article>
           <article class="card">
             <h3>Standard detail</h3>
@@ -61,6 +71,7 @@
               <li>Dash, console and doors wiped down</li>
               <li>Windows inside and out</li>
             </ul>
+            <a href="#book" class="card-link" data-service="Standard detail — $115">Book this</a>
           </article>
           <article class="card card-featured">
             <p class="badge">Best value</p>
@@ -72,6 +83,7 @@
               <li>Carpets and mats deep cleaned</li>
               <li>Premium wax application (lasts 1–2 months)</li>
             </ul>
+            <a href="#book" class="card-link" data-service="Premium detail — $150">Book this</a>
           </article>
           <article class="card">
             <h3>Paint correction</h3>
@@ -81,30 +93,56 @@
               <li>Restores gloss and clarity</li>
               <li>Priced by vehicle size and paint condition</li>
             </ul>
+            <a href="#book" class="card-link" data-service="Paint correction — quote">Get a quote</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="how" class="container section">
-      <h2 class="spaced">How it works</h2>
-      <ol class="steps">
-        <li>
-          <p class="step-num" aria-hidden="true">01</p>
-          <h3>Reach out</h3>
-          <p>Call, text or send a request with your vehicle and the service you want.</p>
-        </li>
-        <li>
-          <p class="step-num" aria-hidden="true">02</p>
-          <h3>Pick a time and place</h3>
-          <p>We come to your home or work, anywhere within about 60 miles of Plainview.</p>
-        </li>
-        <li>
-          <p class="step-num" aria-hidden="true">03</p>
-          <h3>Enjoy a clean ride</h3>
-          <p>Look it over with us when we're done, then hit the road.</p>
-        </li>
-      </ol>
+    <section id="work" class="container section">
+      <h2>Recent work</h2>
+      <p class="section-intro">A few vehicles we've cleaned up around Plainview.</p>
+      <div class="gallery">
+        <figure class="tile">
+          <img src="media/mercedes-interior.jpg" alt="Clean black leather seats and dashboard inside a Mercedes-Benz" loading="lazy" width="1200" height="1600">
+          <figcaption>Mercedes-Benz interior</figcaption>
+        </figure>
+        <figure class="tile">
+          <video src="media/silverado.mp4" poster="media/silverado-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a freshly washed gray Chevy Silverado"></video>
+          <figcaption>Chevy Silverado wash</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="media/suv-cargo.jpg" alt="Spotless cargo area of a Chevrolet SUV with the rear seats folded down" loading="lazy" width="1200" height="1600">
+          <figcaption>Chevy SUV cargo area</figcaption>
+        </figure>
+        <figure class="tile">
+          <video src="media/ram.mp4" poster="media/ram-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a detailed Ram truck, outside and inside"></video>
+          <figcaption>Ram full detail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="container">
+        <h2 class="spaced">How it works</h2>
+        <ol class="steps">
+          <li>
+            <p class="step-num" aria-hidden="true">01</p>
+            <h3>Reach out</h3>
+            <p>Call, text or send a request with your vehicle and the service you want.</p>
+          </li>
+          <li>
+            <p class="step-num" aria-hidden="true">02</p>
+            <h3>Pick a time and place</h3>
+            <p>We come to your home or work, anywhere within about 60 miles of Plainview.</p>
+          </li>
+          <li>
+            <p class="step-num" aria-hidden="true">03</p>
+            <h3>Enjoy a clean ride</h3>
+            <p>Look it over with us when we're done, then hit the road.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section id="area" class="container info-row">
@@ -122,30 +160,66 @@
       <div class="container book">
         <div class="book-copy">
           <h2>Book a detail</h2>
-          <p class="section-intro">Send a request and we'll confirm a time. Prefer to talk? Call or text anytime.</p>
+          <p class="section-intro">Pick a service and a day that works. We'll text or call to confirm your time. Prefer to talk? Call or text anytime.</p>
           <p class="contact"><a href="tel:+18062926554">(806) 292-6554</a></p>
           <p class="contact"><a href="mailto:villarrealanthony42@gmail.com">villarrealanthony42@gmail.com</a></p>
+          <img class="book-logo" src="media/logo-chrome.png" alt="Ant's Mobile Detailing logo" loading="lazy" width="900" height="440">
         </div>
 
-        <form id="booking-form" class="panel booking-form" action="mailto:villarrealanthony42@gmail.com" method="post" enctype="text/plain">
-          <label>Name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-          <label>Vehicle (year, make, model)<input type="text" name="vehicle" required></label>
-          <label>Service
-            <select name="service">
-              <option>Basic wash — $35</option>
-              <option>Standard detail — $115</option>
-              <option>Premium detail — $150</option>
-              <option>Paint correction — quote</option>
-            </select>
-          </label>
-          <label class="full">Your town and anything we should know<textarea name="notes" rows="3"></textarea></label>
-          <button type="submit" class="btn btn-primary full">Send request</button>
+        <form id="booking-form" class="panel booking-form" novalidate>
+          <fieldset>
+            <legend>About you</legend>
+            <label>Name<input type="text" name="Name" autocomplete="name" required></label>
+            <label>Phone<input type="tel" name="Phone" autocomplete="tel" required></label>
+            <label class="full"><span>Email <span class="optional">(optional)</span></span><input type="email" name="email" autocomplete="email"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your vehicle</legend>
+            <label>Year, make and model<input type="text" name="Vehicle" placeholder="e.g. 2021 Chevy Silverado" required></label>
+            <label>Vehicle type
+              <select name="Vehicle type">
+                <option>Car</option>
+                <option>Truck</option>
+                <option>SUV</option>
+                <option>Van</option>
+              </select>
+            </label>
+            <label class="full">Service
+              <select name="Service" id="service-select">
+                <option>Basic wash — $35</option>
+                <option>Standard detail — $115</option>
+                <option>Premium detail — $150</option>
+                <option>Paint correction — quote</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>When and where</legend>
+            <label>Preferred date<input type="date" name="Preferred date" id="date-input" required></label>
+            <label>Preferred time
+              <select name="Preferred time">
+                <option>Morning (8–11)</option>
+                <option>Midday (11–2)</option>
+                <option>Afternoon (2–5)</option>
+                <option>Flexible</option>
+              </select>
+            </label>
+            <label class="full">Address or town<input type="text" name="Location" autocomplete="street-address" placeholder="Where should we meet you?" required></label>
+            <label class="full"><span>Anything we should know? <span class="optional">(optional)</span></span><textarea name="Notes" rows="3" placeholder="Pet hair, stains, gate code…"></textarea></label>
+          </fieldset>
+
+          <!-- spam trap: real visitors never see or fill this -->
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary full">Request booking</button>
         </form>
 
         <div id="booking-sent" class="panel booking-sent" role="status" tabindex="-1" hidden>
           <h3>Thanks — request received.</h3>
-          <p>We'll reach out soon to confirm your time.</p>
+          <p>We'll text or call soon to confirm your time.</p>
         </div>
       </div>
     </section>

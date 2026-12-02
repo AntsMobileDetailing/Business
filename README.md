@@ -6,6 +6,11 @@ It's a static site with no build step:
 
 - `index.html`: the page
 - `styles.css`: the styling. Change `--accent` at the top to switch the accent color.
-- `main.js`: booking form behavior. There's no server, so a request opens the visitor's email app with the details filled in.
+- `main.js`: booking form and gallery video behavior
+- `media/`: photos, videos and logos
+
+## Booking form
+
+Booking requests are emailed to villarrealanthony42@gmail.com through [FormSubmit](https://formsubmit.co), a free form service for static sites. **The first request ever submitted sends an activation email to that address. Click "Activate Form" in it once**, and every request after that arrives as a normal email. To change where requests go, edit `BOOKING_EMAIL` at the top of `main.js`.
 
 To preview it, open `index.html` in a browser. To publish it, any static host works, such as GitHub Pages (Settings → Pages → deploy from the `main` branch).
