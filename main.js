@@ -20,18 +20,67 @@ dateInput.min = today.toISOString().slice(0, 10);
 
 // Package picker: selecting a package updates the summary card and the booking form
 const packages = [...document.querySelectorAll('.package')];
+const addons = [...document.querySelectorAll('.addon input')];
 const sumName = document.getElementById('sum-name');
 const sumPrice = document.getElementById('sum-price');
+const sumAddons = document.getElementById('sum-addons');
+const sumEmpty = document.getElementById('sum-empty');
+const sumTotal = document.getElementById('sum-total');
+const addonsField = document.getElementById('addons-field');
+const estimateField = document.getElementById('estimate-field');
+const formAddonsText = document.getElementById('form-addons-text');
+let currentPackage = null;
+
+const money = (lo, hi) => (lo === hi ? `$${lo}` : `$${lo}–${hi}`);
+
+// Recalculate the estimate card and the hidden booking-form fields
+function updateEstimate() {
+  const pkg = currentPackage;
+  const chosen = addons.filter((a) => a.checked);
+  let lo = 0;
+  let hi = 0;
+  sumAddons.replaceChildren(...chosen.map((a) => {
+    const min = Number(a.dataset.min);
+    const max = Number(a.dataset.max);
+    lo += min;
+    hi += max;
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    const price = document.createElement('span');
+    name.textContent = a.value;
+    price.textContent = `+${money(min, max)}`;
+    li.append(name, price);
+    return li;
+  }));
+  sumEmpty.hidden = chosen.length > 0;
+
+  sumName.textContent = pkg.dataset.name;
+  sumPrice.textContent = pkg.dataset.price;
+  let total;
+  if (pkg.dataset.amount) {
+    const base = Number(pkg.dataset.amount);
+    total = money(base + lo, base + hi);
+  } else {
+    total = chosen.length ? `Quote + ${money(lo, hi)}` : 'Quote';
+  }
+  sumTotal.textContent = total;
+
+  const list = chosen.length ? chosen.map((a) => a.value).join(', ') : 'None';
+  addonsField.value = list;
+  formAddonsText.textContent = list;
+  estimateField.value = total;
+}
 
 function selectPackage(pkg) {
+  currentPackage = pkg;
   packages.forEach((p) => {
     p.setAttribute('aria-checked', String(p === pkg));
     p.tabIndex = p === pkg ? 0 : -1;
   });
-  sumName.textContent = pkg.dataset.name;
-  sumPrice.textContent = pkg.dataset.price;
   serviceSelect.value = pkg.dataset.service;
+  updateEstimate();
 }
+addons.forEach((a) => a.addEventListener('change', updateEstimate));
 packages.forEach((pkg, i) => {
   pkg.addEventListener('click', () => selectPackage(pkg));
   // Arrow keys move between packages, like native radio buttons
@@ -101,7 +150,7 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         ...data,
-        _subject: `New booking request: ${data.Service} on ${data['Preferred date']}`,
+        _subject: `New booking request: ${data.Service}${data['Add-ons'] !== 'None' ? ' + add-ons' : ''} on ${data['Preferred date']}`,
         _template: 'table',
         _captcha: 'false',
       }),

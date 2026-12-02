@@ -107,7 +107,7 @@
         <div class="center">
           <p class="kicker"><span class="dot"></span>Pricing &amp; packages</p>
           <h2>Simple, upfront pricing</h2>
-          <p class="section-intro">Pick the package that fits your vehicle, then book it in a minute. Paint correction is quoted once we see your paint.</p>
+          <p class="section-intro">Pick a package, add any extras, and see your estimate before you book. Paint correction is quoted once we see your paint.</p>
         </div>
 
         <div class="price-bar">
@@ -119,40 +119,66 @@
           <div>
             <div class="step-head"><span class="step-badge">1</span><div><h3>Choose your package</h3><p>Tap a package to select it.</p></div></div>
             <div class="packages" role="radiogroup" aria-label="Packages">
-              <button type="button" class="package" role="radio" aria-checked="false" data-name="Basic wash" data-price="$35" data-service="Basic wash — $35">
-                <span class="package-top"><span class="package-name">Basic wash</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
-                <span class="package-desc">A fast, thorough exterior clean.</span>
-                <span class="package-price"><small>Price</small> $35</span>
+              <button type="button" class="package package-wide" role="radio" aria-checked="true" data-name="Full Detail" data-price="$150" data-amount="150" data-service="Full Detail — $150">
+                <span class="tag">Most popular</span>
+                <span class="package-top"><span class="package-name">Full Detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">Complete detail — steam-cleaned inside, hand-washed, decontaminated and protected outside.</span>
+                <span class="package-price"><small>Price</small> $150</span><span class="package-time"><svg class="icon"><use href="#i-clock"/></svg>About 2½ hours</span>
+                <span class="checklist-cols">
+                <span class="checklist-col">
+                <span class="checklist-label">Interior</span>
                 <span class="checklist">
-                  <span><svg class="icon"><use href="#i-check"/></svg>Hand wash and dry</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Wheels and tires cleaned</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Windows cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Full interior vacuum (all cracks and crevices)</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Steam cleaning</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>All hard surfaces cleaned and detailed</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Seat deep cleaning (leather conditioning or upholstery shampoo)</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Door jambs cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Vents &amp; crevices air-blown clean</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Interior glass &amp; mirrors cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Spot treatment</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Final quality inspection</span>
+                </span>
+                </span>
+                <span class="checklist-col">
+                <span class="checklist-label">Exterior</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Pre-rinse &amp; foam</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Two-bucket hand wash</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Wheel, tire &amp; wheel well cleaning</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Bug, tar &amp; iron decontamination</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Tire dressing</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Exterior glass &amp; mirrors cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Door jambs &amp; fuel door cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Final quality inspection</span>
+                </span>
+                </span>
                 </span>
               </button>
-              <button type="button" class="package" role="radio" aria-checked="false" data-name="Standard detail" data-price="$115" data-service="Standard detail — $115">
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Standard detail" data-price="$115" data-amount="115" data-service="Standard detail — $115">
                 <span class="package-top"><span class="package-name">Standard detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
-                <span class="package-desc">The wash plus a full interior clean-up.</span>
+                <span class="package-desc">A hand wash plus a full interior clean-up.</span>
                 <span class="package-price"><small>Price</small> $115</span>
                 <span class="checklist">
-                  <span><svg class="icon"><use href="#i-check"/></svg>Everything in the basic wash</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Everything in the exterior detail</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Interior vacuum</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Dash, console and doors wiped down</span>
                   <span><svg class="icon"><use href="#i-check"/></svg>Windows inside and out</span>
                 </span>
               </button>
-              <button type="button" class="package" role="radio" aria-checked="true" data-name="Premium detail" data-price="$150" data-service="Premium detail — $150">
-                <span class="tag">Best value</span>
-                <span class="package-top"><span class="package-name">Premium detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
-                <span class="package-desc">Our most complete detail, inside and out.</span>
-                <span class="package-price"><small>Price</small> $150</span>
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Exterior Detail" data-price="$35" data-amount="35" data-service="Exterior Detail — $35">
+                <span class="package-top"><span class="package-name">Exterior Detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">A thorough hand wash that gets the wheels, tires and glass too.</span>
+                <span class="package-price"><small>Price</small> $35</span>
                 <span class="checklist">
-                  <span><svg class="icon"><use href="#i-check"/></svg>Everything in the standard detail</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Seats shampooed or leather conditioned</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Carpets and mats deep cleaned</span>
-                  <span><svg class="icon"><use href="#i-check"/></svg>Premium wax (lasts 1–2 months)</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Pre-rinse &amp; foam</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Two-bucket hand wash</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Wheel, tire &amp; wheel well cleaning</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Tire dressing</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Exterior glass &amp; mirror cleaning</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Final quality inspection</span>
                 </span>
               </button>
-              <button type="button" class="package" role="radio" aria-checked="false" data-name="Paint correction" data-price="Quote" data-service="Paint correction — quote">
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Paint correction" data-price="Quote" data-amount="" data-service="Paint correction — quote">
                 <span class="package-top"><span class="package-name">Paint correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
                 <span class="package-desc">Bring back gloss and clarity to tired paint.</span>
                 <span class="package-price"><small>Price</small> Quote</span>
@@ -163,13 +189,58 @@
                 </span>
               </button>
             </div>
+
+            <div class="step-head step-head-gap"><span class="step-badge">2</span><div><h3>Add your upgrades</h3><p>Tap any extras. Your estimate updates as you go.</p></div></div>
+            <fieldset class="addons">
+              <legend class="addon-group">Interior add-ons</legend>
+              <div class="addon-list">
+                <label class="addon">
+                  <input type="checkbox" name="addon" value="Trash Removal" data-min="20" data-max="20">
+                  <span class="addon-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Trash Removal</span><span class="addon-desc">For cars with a lot of trash inside.</span></span>
+                  <span class="addon-price"><strong>+$20</strong><small>15 min</small></span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" name="addon" value="Pet Hair Removal" data-min="25" data-max="50">
+                  <span class="addon-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Pet Hair Removal</span><span class="addon-desc">Extra time to lift embedded pet hair from carpets, seats, and crevices.</span></span>
+                  <span class="addon-price"><strong>+$25–50</strong><small>Varies</small></span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="addons">
+              <legend class="addon-group">Exterior add-ons</legend>
+              <div class="addon-list">
+                <label class="addon">
+                  <input type="checkbox" name="addon" value="Headlight Restoration" data-min="75" data-max="75">
+                  <span class="addon-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Headlight Restoration <span class="addon-tag">Popular</span></span><span class="addon-desc">Make your headlights look brand new again with a long-lasting UV sealant.</span></span>
+                  <span class="addon-price"><strong>+$75</strong><small>1 hr</small></span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" name="addon" value="Engine Cleaning" data-min="50" data-max="50">
+                  <span class="addon-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Engine Cleaning</span><span class="addon-desc">Make your engine bay look new again — degreased, cleaned, and dressed.</span></span>
+                  <span class="addon-price"><strong>+$50</strong><small>30 min</small></span>
+                </label>
+                <label class="addon">
+                  <input type="checkbox" name="addon" value="Clay Bar Treatment" data-min="20" data-max="20">
+                  <span class="addon-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="addon-body"><span class="addon-name">Clay Bar Treatment</span><span class="addon-desc">Removes the hidden contaminants in your paint so it feels glass-smooth.</span></span>
+                  <span class="addon-price"><strong>+$20</strong><small>15 min</small></span>
+                </label>
+              </div>
+            </fieldset>
           </div>
 
           <aside class="summary" aria-live="polite">
-            <p class="summary-label">Your selection</p>
-            <div class="summary-row"><span id="sum-name">Premium detail</span><span id="sum-price" class="summary-price">$150</span></div>
-            <p class="summary-note">Mobile service at your location. Final price is confirmed when we see your vehicle.</p>
-            <a href="#book" id="sum-book" class="btn btn-primary btn-block">Book this package <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <p class="summary-label">Your estimate</p>
+            <div class="summary-line"><span id="sum-name">Full Detail</span><span id="sum-price">$150</span></div>
+            <ul class="summary-addons" id="sum-addons"></ul>
+            <p class="summary-empty" id="sum-empty">No add-ons selected yet.</p>
+            <div class="summary-total"><span>Estimated total</span><span id="sum-total" class="summary-price">$150</span></div>
+            <p class="summary-note">Final price is confirmed when we see your vehicle.</p>
+            <a href="#book" id="sum-book" class="btn btn-primary btn-block">Book this <svg class="icon"><use href="#i-arrow"/></svg></a>
             <a href="tel:+18062926554" class="btn btn-ghost-dark btn-block"><svg class="icon"><use href="#i-phone"/></svg>(806) 292-6554</a>
           </aside>
         </div>
@@ -422,14 +493,20 @@
                 <option>Van</option>
               </select>
             </label>
-            <label class="full">Service
+            <label class="full">Package
               <select name="Service" id="service-select">
-                <option>Basic wash — $35</option>
+                <option selected>Full Detail — $150</option>
                 <option>Standard detail — $115</option>
-                <option selected>Premium detail — $150</option>
+                <option>Exterior Detail — $35</option>
                 <option>Paint correction — quote</option>
               </select>
             </label>
+            <div class="full form-addons">
+              <span class="form-addons-label">Add-ons</span>
+              <span id="form-addons-text">None</span> · <a href="#pricing">Change</a>
+            </div>
+            <input type="hidden" name="Add-ons" id="addons-field" value="None">
+            <input type="hidden" name="Estimated total" id="estimate-field" value="$150">
           </fieldset>
 
           <fieldset>
@@ -491,8 +568,8 @@
             <p>Paint correction is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Request a quote with the booking form.</p>
           </details>
           <details>
-            <summary>How long does the premium wax last?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-            <p>The premium wax included with our premium detail typically lasts 1–2 months.</p>
+            <summary>How long does a full detail take?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>A Full Detail takes about 2½ hours. Add-ons like headlight restoration or engine cleaning add a little more time.</p>
           </details>
         </div>
       </div>
@@ -533,9 +610,9 @@
       <div>
         <h3>Services</h3>
         <ul>
-          <li><a href="#pricing">Basic wash</a></li>
+          <li><a href="#pricing">Full Detail</a></li>
           <li><a href="#pricing">Standard detail</a></li>
-          <li><a href="#pricing">Premium detail</a></li>
+          <li><a href="#pricing">Exterior Detail</a></li>
           <li><a href="#pricing">Paint correction</a></li>
         </ul>
       </div>
