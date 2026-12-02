@@ -20,11 +20,10 @@ dateInput.min = today.toISOString().slice(0, 10);
 
 // Package picker: selecting a package updates the summary card and the booking form
 const packages = [...document.querySelectorAll('.package')];
-const services = [...document.querySelectorAll('.service')];
 const lastDetailWrap = document.getElementById('last-detail-wrap');
 const lastDetailInput = document.getElementById('last-detail');
 const maintNote = document.getElementById('maint-note');
-let currentCat = 'detail';
+
 const addons = [...document.querySelectorAll('.addon input')];
 const sumName = document.getElementById('sum-name');
 const sumPrice = document.getElementById('sum-price');
@@ -76,31 +75,6 @@ function updateEstimate() {
   estimateField.value = total;
 }
 
-// Step 1: a service shows only its own packages
-function selectService(cat, keepPackage) {
-  currentCat = cat;
-  services.forEach((s) => {
-    const on = s.dataset.cat === cat;
-    s.setAttribute('aria-checked', String(on));
-    s.tabIndex = on ? 0 : -1;
-  });
-  packages.forEach((p) => { p.hidden = p.dataset.cat !== cat; });
-  if (!keepPackage && (!currentPackage || currentPackage.dataset.cat !== cat)) {
-    selectPackage(packages.find((p) => p.dataset.cat === cat));
-  }
-}
-services.forEach((s, i) => {
-  s.addEventListener('click', () => selectService(s.dataset.cat));
-  s.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = services[(i + step + services.length) % services.length];
-    selectService(next.dataset.cat);
-    next.focus();
-  });
-});
-
 // Maintenance package needs the date of the last detail
 const isMaintenance = () => serviceSelect.value.startsWith('Maintenance');
 function syncMaintenance() {
@@ -114,7 +88,6 @@ lastDetailInput.max = today.toISOString().slice(0, 10);
 
 function selectPackage(pkg) {
   currentPackage = pkg;
-  if (pkg.dataset.cat !== currentCat) selectService(pkg.dataset.cat, true);
   packages.forEach((p) => {
     p.setAttribute('aria-checked', String(p === pkg));
     p.tabIndex = p === pkg ? 0 : -1;
@@ -138,7 +111,6 @@ packages.forEach((pkg) => {
     next.focus();
   });
 });
-selectService('detail', true);
 selectPackage(packages.find((p) => p.getAttribute('aria-checked') === 'true') || packages[0]);
 
 // Keep the picker in sync if someone changes the service in the form directly
