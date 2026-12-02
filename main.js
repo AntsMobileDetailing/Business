@@ -18,12 +18,43 @@ const today = new Date();
 today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
 dateInput.min = today.toISOString().slice(0, 10);
 
-// "Book this" links on the service cards preselect that service
-document.querySelectorAll('[data-service]').forEach((link) => {
-  link.addEventListener('click', () => {
-    serviceSelect.value = link.dataset.service;
+// Package picker: selecting a package updates the summary card and the booking form
+const packages = [...document.querySelectorAll('.package')];
+const sumName = document.getElementById('sum-name');
+const sumPrice = document.getElementById('sum-price');
+
+function selectPackage(pkg) {
+  packages.forEach((p) => {
+    p.setAttribute('aria-checked', String(p === pkg));
+    p.tabIndex = p === pkg ? 0 : -1;
+  });
+  sumName.textContent = pkg.dataset.name;
+  sumPrice.textContent = pkg.dataset.price;
+  serviceSelect.value = pkg.dataset.service;
+}
+packages.forEach((pkg, i) => {
+  pkg.addEventListener('click', () => selectPackage(pkg));
+  // Arrow keys move between packages, like native radio buttons
+  pkg.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = packages[(i + step + packages.length) % packages.length];
+    selectPackage(next);
+    next.focus();
   });
 });
+selectPackage(packages.find((p) => p.getAttribute('aria-checked') === 'true') || packages[0]);
+
+// Keep the picker in sync if someone changes the service in the form directly
+serviceSelect.addEventListener('change', () => {
+  const match = packages.find((p) => p.dataset.service === serviceSelect.value);
+  if (match) selectPackage(match);
+});
+
+// Highlight today's row in the hours table
+const todayRow = document.querySelector(`.hours tr[data-day="${new Date().getDay()}"]`);
+if (todayRow) todayRow.classList.add('today');
 
 function showError(html) {
   errorBox.innerHTML = html;

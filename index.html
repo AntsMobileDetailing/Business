@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ant's Mobile Detailing · Plainview, Texas</title>
-  <meta name="description" content="Mobile car washes, full details and paint correction. We come to you anywhere within about 60 miles of Plainview, Texas.">
+  <title>Mobile Detailing in Plainview, TX | Ant's Mobile Detailing</title>
+  <meta name="description" content="Mobile car washes, full details and paint correction at your home or work. Serving Plainview, Texas and about 60 miles around. Open every day, 8–5.">
   <meta property="og:title" content="Ant's Mobile Detailing · Plainview, Texas">
   <meta property="og:description" content="Showroom shine, without leaving your driveway. Book a mobile detail today.">
   <meta property="og:image" content="media/logo-chrome.png">
@@ -13,168 +13,285 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header container">
-    <a href="#top" class="brand">
-      <img src="media/logo-chrome.png" alt="Ant's Mobile Detailing" width="900" height="440">
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#work">Our work</a>
-      <a href="#how">How it works</a>
-      <a href="#area">Service area</a>
-      <a href="#book" class="btn btn-primary btn-sm">Book a detail</a>
-    </nav>
+  <!-- Shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <div class="announce">
+    <p class="container">Mobile detailing at your home or work · Plainview and about 60 miles around · Open every day, 8–5</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand"><img src="media/logo-chrome.png" alt="Ant's Mobile Detailing" width="900" height="440"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#pricing">Pricing</a>
+        <a href="#work">Our work</a>
+        <a href="#how">How it works</a>
+        <a href="#area">Hours &amp; area</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+18062926554" class="btn btn-ghost-dark btn-sm"><svg class="icon"><use href="#i-phone"/></svg>(806) 292-6554</a>
+        <a href="#book" class="btn btn-primary btn-sm">Book now</a>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section id="top" class="hero container">
-      <div class="hero-copy">
-        <p class="eyebrow">Mobile detailing · Plainview, Texas</p>
-        <h1>Showroom shine, without leaving your driveway.</h1>
-        <p class="lead">Washes, full details and paint correction for cars, trucks and SUVs. We come to you anywhere within about 60 miles of Plainview.</p>
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <img class="hero-bg" src="media/mercedes-exterior.jpg" alt="" width="1200" height="1600">
+      <div class="container hero-inner">
+        <p class="pill pill-dark"><span class="dot"></span>Plainview, Texas · We come to you</p>
+        <h1>Mobile detailing in Plainview, TX</h1>
+        <p class="lead">Washes, full details and paint correction for cars, trucks and SUVs, done in your driveway or at work. Showroom shine without leaving home.</p>
         <div class="actions">
-          <a href="#book" class="btn btn-primary">Book a detail</a>
-          <a href="tel:+18062926554" class="btn btn-outline">Call or text (806) 292-6554</a>
+          <a href="#book" class="btn btn-primary btn-lg">Book a detail <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="tel:+18062926554" class="btn btn-ghost-dark btn-lg"><svg class="icon"><use href="#i-phone"/></svg>Call or text</a>
         </div>
-      </div>
-      <div class="hero-media">
-        <img src="media/mercedes-exterior.jpg" alt="Gray Mercedes-Benz sedan, freshly detailed, parked in a lot" width="1200" height="1600">
+        <ul class="hero-facts">
+          <li><svg class="icon"><use href="#i-clock"/></svg>Open 7 days, 8–5</li>
+          <li><svg class="icon"><use href="#i-pin"/></svg>About 60-mile service area</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Upfront prices from $35</li>
+        </ul>
       </div>
     </section>
 
-    <section id="services" class="band">
+    <!-- Where we come to you -->
+    <section class="section">
       <div class="container">
-        <h2>Services &amp; pricing</h2>
-        <p class="section-intro">Simple, upfront prices. Paint correction is quoted once we see your vehicle.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Basic wash</h3>
-            <p class="price">$35</p>
-            <ul>
-              <li>Hand wash and dry</li>
-              <li>Wheels and tires cleaned</li>
-              <li>Windows cleaned</li>
-            </ul>
-            <a href="#book" class="card-link" data-service="Basic wash — $35">Book this</a>
+        <p class="kicker"><span class="dot"></span>We come to you</p>
+        <h2>Detailing wherever your vehicle is parked</h2>
+        <p class="section-intro">Skip the drop-off and the wait. Tell us where your vehicle will be and we'll meet you there.</p>
+        <div class="place-grid">
+          <article class="place">
+            <span class="place-icon"><svg class="icon"><use href="#i-home"/></svg></span>
+            <h3>At home</h3>
+            <p>We work right in your driveway. Stay inside and relax while we clean.</p>
           </article>
-          <article class="card">
-            <h3>Standard detail</h3>
-            <p class="price">$115</p>
-            <ul>
-              <li>Everything in the basic wash</li>
-              <li>Interior vacuum</li>
-              <li>Dash, console and doors wiped down</li>
-              <li>Windows inside and out</li>
-            </ul>
-            <a href="#book" class="card-link" data-service="Standard detail — $115">Book this</a>
+          <article class="place">
+            <span class="place-icon"><svg class="icon"><use href="#i-work"/></svg></span>
+            <h3>At work</h3>
+            <p>Get detailed while you're on the clock and drive home in a clean ride.</p>
           </article>
-          <article class="card card-featured">
-            <p class="badge">Best value</p>
-            <h3>Premium detail</h3>
-            <p class="price">$150</p>
-            <ul>
-              <li>Everything in the standard detail</li>
-              <li>Seats shampooed or leather conditioned</li>
-              <li>Carpets and mats deep cleaned</li>
-              <li>Premium wax application (lasts 1–2 months)</li>
-            </ul>
-            <a href="#book" class="card-link" data-service="Premium detail — $150">Book this</a>
-          </article>
-          <article class="card">
-            <h3>Paint correction</h3>
-            <p class="price">Quote</p>
-            <ul>
-              <li>Machine polish to remove swirls and light scratches</li>
-              <li>Restores gloss and clarity</li>
-              <li>Priced by vehicle size and paint condition</li>
-            </ul>
-            <a href="#book" class="card-link" data-service="Paint correction — quote">Get a quote</a>
+          <article class="place">
+            <span class="place-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+            <h3>Around the area</h3>
+            <p>Plainview and about 60 miles in any direction. Not sure you're in range? Just ask.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="work" class="container section">
-      <h2>Recent work</h2>
-      <p class="section-intro">A few vehicles we've cleaned up around Plainview.</p>
-      <div class="gallery">
-        <figure class="tile">
-          <img src="media/mercedes-interior.jpg" alt="Clean black leather seats and dashboard inside a Mercedes-Benz" loading="lazy" width="1200" height="1600">
-          <figcaption>Mercedes-Benz interior</figcaption>
-        </figure>
-        <figure class="tile">
-          <video src="media/silverado.mp4" poster="media/silverado-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a freshly washed gray Chevy Silverado"></video>
-          <figcaption>Chevy Silverado wash</figcaption>
-        </figure>
-        <figure class="tile">
-          <img src="media/suv-cargo.jpg" alt="Spotless cargo area of a Chevrolet SUV with the rear seats folded down" loading="lazy" width="1200" height="1600">
-          <figcaption>Chevy SUV cargo area</figcaption>
-        </figure>
-        <figure class="tile">
-          <video src="media/ram.mp4" poster="media/ram-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a detailed Ram truck, outside and inside"></video>
-          <figcaption>Ram full detail</figcaption>
-        </figure>
+    <!-- Pricing builder -->
+    <section id="pricing" class="section section-tint">
+      <div class="container">
+        <div class="center">
+          <p class="kicker"><span class="dot"></span>Pricing &amp; packages</p>
+          <h2>Simple, upfront pricing</h2>
+          <p class="section-intro">Pick the package that fits your vehicle, then book it in a minute. Paint correction is quoted once we see your paint.</p>
+        </div>
+
+        <div class="price-bar">
+          <p>Mobile service across Plainview and about 60 miles around. Every day, 8–5.</p>
+          <a href="#book" class="btn btn-primary btn-sm">Book now <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="builder">
+          <div>
+            <div class="step-head"><span class="step-badge">1</span><div><h3>Choose your package</h3><p>Tap a package to select it.</p></div></div>
+            <div class="packages" role="radiogroup" aria-label="Packages">
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Basic wash" data-price="$35" data-service="Basic wash — $35">
+                <span class="package-top"><span class="package-name">Basic wash</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">A fast, thorough exterior clean.</span>
+                <span class="package-price"><small>Price</small> $35</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Hand wash and dry</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Wheels and tires cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Windows cleaned</span>
+                </span>
+              </button>
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Standard detail" data-price="$115" data-service="Standard detail — $115">
+                <span class="package-top"><span class="package-name">Standard detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">The wash plus a full interior clean-up.</span>
+                <span class="package-price"><small>Price</small> $115</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Everything in the basic wash</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Interior vacuum</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Dash, console and doors wiped down</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Windows inside and out</span>
+                </span>
+              </button>
+              <button type="button" class="package" role="radio" aria-checked="true" data-name="Premium detail" data-price="$150" data-service="Premium detail — $150">
+                <span class="tag">Best value</span>
+                <span class="package-top"><span class="package-name">Premium detail</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">Our most complete detail, inside and out.</span>
+                <span class="package-price"><small>Price</small> $150</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Everything in the standard detail</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Seats shampooed or leather conditioned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Carpets and mats deep cleaned</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Premium wax (lasts 1–2 months)</span>
+                </span>
+              </button>
+              <button type="button" class="package" role="radio" aria-checked="false" data-name="Paint correction" data-price="Quote" data-service="Paint correction — quote">
+                <span class="package-top"><span class="package-name">Paint correction</span><span class="radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></span>
+                <span class="package-desc">Bring back gloss and clarity to tired paint.</span>
+                <span class="package-price"><small>Price</small> Quote</span>
+                <span class="checklist">
+                  <span><svg class="icon"><use href="#i-check"/></svg>Machine polish to remove swirls and light scratches</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Restores gloss and clarity</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg>Priced by vehicle size and paint condition</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <p class="summary-label">Your selection</p>
+            <div class="summary-row"><span id="sum-name">Premium detail</span><span id="sum-price" class="summary-price">$150</span></div>
+            <p class="summary-note">Mobile service at your location. Final price is confirmed when we see your vehicle.</p>
+            <a href="#book" id="sum-book" class="btn btn-primary btn-block">Book this package <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="tel:+18062926554" class="btn btn-ghost-dark btn-block"><svg class="icon"><use href="#i-phone"/></svg>(806) 292-6554</a>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section id="how" class="band">
+    <!-- Our work -->
+    <section id="work" class="section section-dark">
       <div class="container">
-        <h2 class="spaced">How it works</h2>
+        <p class="kicker kicker-dark"><span class="dot"></span>Our work</p>
+        <h2>Recent details around Plainview</h2>
+        <p class="section-intro">Real vehicles, real results. Here are a few we've cleaned up lately.</p>
+        <div class="gallery">
+          <figure class="tile">
+            <img src="media/mercedes-interior.jpg" alt="Clean black leather seats and dashboard inside a Mercedes-Benz" loading="lazy" width="1200" height="1600">
+            <figcaption>Mercedes-Benz interior</figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="media/silverado.mp4" poster="media/silverado-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a freshly washed gray Chevy Silverado"></video>
+            <figcaption>Chevy Silverado wash</figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="media/suv-cargo.jpg" alt="Spotless cargo area of a Chevrolet SUV with the rear seats folded down" loading="lazy" width="1200" height="1600">
+            <figcaption>Chevy SUV cargo area</figcaption>
+          </figure>
+          <figure class="tile">
+            <video src="media/ram.mp4" poster="media/ram-poster.jpg" muted loop playsinline preload="none" aria-label="Walkaround video of a detailed Ram truck, outside and inside"></video>
+            <figcaption>Ram full detail</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section">
+      <div class="container">
+        <p class="kicker"><span class="dot"></span>How it works</p>
+        <h2>Three steps to a clean ride</h2>
+        <p class="section-intro">Booking takes a minute. We handle the rest.</p>
         <ol class="steps">
-          <li>
-            <p class="step-num" aria-hidden="true">01</p>
-            <h3>Reach out</h3>
-            <p>Call, text or send a request with your vehicle and the service you want.</p>
+          <li class="step-card">
+            <span class="step-num">1</span><span class="step-label">Step 1</span>
+            <h3>Pick a package</h3>
+            <p>Choose a service above, or call or text and we'll help you pick.</p>
           </li>
-          <li>
-            <p class="step-num" aria-hidden="true">02</p>
-            <h3>Pick a time and place</h3>
-            <p>We come to your home or work, anywhere within about 60 miles of Plainview.</p>
+          <li class="step-card">
+            <span class="step-num">2</span><span class="step-label">Step 2</span>
+            <h3>Choose a day and place</h3>
+            <p>Send a request with your preferred day. We'll confirm a time at your home or work.</p>
           </li>
-          <li>
-            <p class="step-num" aria-hidden="true">03</p>
+          <li class="step-card">
+            <span class="step-num">3</span><span class="step-label">Step 3</span>
             <h3>Enjoy a clean ride</h3>
             <p>Look it over with us when we're done, then hit the road.</p>
           </li>
         </ol>
+        <a href="#book" class="btn btn-dark">Book a detail <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
-    <section id="area" class="container info-row">
-      <div class="info-card">
-        <h3>Service area</h3>
-        <p>Based in Plainview, Texas. We travel about 60 miles in any direction. Not sure if you're in range? Just ask.</p>
-      </div>
-      <div class="info-card">
-        <h3>Hours</h3>
-        <p>Mon–Fri: 8-5<br>Sat: 8-5<br>Sun: 8-5</p>
+    <!-- Hours and area -->
+    <section id="area" class="section section-tint">
+      <div class="container">
+        <p class="kicker"><span class="dot"></span>Hours &amp; service area</p>
+        <h2>Based in Plainview, serving the area</h2>
+        <p class="section-intro">We travel about 60 miles in any direction from Plainview, every day of the week.</p>
+        <div class="area-grid">
+          <div class="map-card">
+            <iframe title="Map of Plainview, Texas" src="https://www.google.com/maps?q=Plainview,+TX&amp;z=9&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="info-card">
+            <div class="info-item">
+              <span class="info-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+              <div><h3>Service area</h3><p>Plainview, Texas and about 60 miles around. Not sure you're in range? Just ask.</p></div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <div><h3>Call or text</h3><p><a href="tel:+18062926554">(806) 292-6554</a><br><a href="mailto:villarrealanthony42@gmail.com">villarrealanthony42@gmail.com</a></p></div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <div class="hours-wrap">
+                <h3>Hours</h3>
+                <p>Open every day, 8am–5pm</p>
+                <table class="hours">
+                  <tbody>
+                    <tr data-day="0"><th scope="row">Sunday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="1"><th scope="row">Monday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="2"><th scope="row">Tuesday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="3"><th scope="row">Wednesday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="4"><th scope="row">Thursday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="5"><th scope="row">Friday</th><td>8am – 5pm</td></tr>
+                    <tr data-day="6"><th scope="row">Saturday</th><td>8am – 5pm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="book" class="band">
+    <!-- Booking -->
+    <section id="book" class="section">
       <div class="container book">
         <div class="book-copy">
-          <h2>Book a detail</h2>
-          <p class="section-intro">Pick a service and a day that works. We'll text or call to confirm your time. Prefer to talk? Call or text anytime.</p>
-          <p class="contact"><a href="tel:+18062926554">(806) 292-6554</a></p>
-          <p class="contact"><a href="mailto:villarrealanthony42@gmail.com">villarrealanthony42@gmail.com</a></p>
-          <img class="book-logo" src="media/logo-chrome.png" alt="Ant's Mobile Detailing logo" loading="lazy" width="900" height="440">
+          <p class="kicker"><span class="dot"></span>Book online</p>
+          <h2>Book your detail</h2>
+          <p class="section-intro">Send a request with your vehicle and preferred day. We'll text or call to confirm your time. Prefer to talk? Call or text anytime.</p>
+          <ul class="contact-list">
+            <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+18062926554">(806) 292-6554</a></li>
+            <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:villarrealanthony42@gmail.com">villarrealanthony42@gmail.com</a></li>
+            <li><svg class="icon"><use href="#i-clock"/></svg><span>Every day, 8am–5pm</span></li>
+          </ul>
         </div>
 
-        <form id="booking-form" class="panel booking-form" novalidate>
+        <form id="booking-form" class="form-card booking-form" novalidate>
           <fieldset>
-            <legend>About you</legend>
+            <legend><span class="step-badge">1</span>About you</legend>
             <label>Name<input type="text" name="Name" autocomplete="name" required></label>
             <label>Phone<input type="tel" name="Phone" autocomplete="tel" required></label>
             <label class="full"><span>Email <span class="optional">(optional)</span></span><input type="email" name="email" autocomplete="email"></label>
           </fieldset>
 
           <fieldset>
-            <legend>Your vehicle</legend>
+            <legend><span class="step-badge">2</span>Your vehicle</legend>
             <label>Year, make and model<input type="text" name="Vehicle" placeholder="e.g. 2021 Chevy Silverado" required></label>
             <label>Vehicle type
               <select name="Vehicle type">
@@ -188,14 +305,14 @@
               <select name="Service" id="service-select">
                 <option>Basic wash — $35</option>
                 <option>Standard detail — $115</option>
-                <option>Premium detail — $150</option>
+                <option selected>Premium detail — $150</option>
                 <option>Paint correction — quote</option>
               </select>
             </label>
           </fieldset>
 
           <fieldset>
-            <legend>When and where</legend>
+            <legend><span class="step-badge">3</span>When and where</legend>
             <label>Preferred date<input type="date" name="Preferred date" id="date-input" required></label>
             <label>Preferred time
               <select name="Preferred time">
@@ -213,20 +330,105 @@
           <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p id="form-error" class="form-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary full">Request booking</button>
+          <button type="submit" class="btn btn-primary btn-lg full">Request booking <svg class="icon"><use href="#i-arrow"/></svg></button>
         </form>
 
-        <div id="booking-sent" class="panel booking-sent" role="status" tabindex="-1" hidden>
+        <div id="booking-sent" class="form-card booking-sent" role="status" tabindex="-1" hidden>
+          <span class="sent-icon"><svg class="icon"><use href="#i-check"/></svg></span>
           <h3>Thanks — request received.</h3>
           <p>We'll text or call soon to confirm your time.</p>
         </div>
       </div>
     </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-tint">
+      <div class="container narrow">
+        <div class="center">
+          <p class="kicker"><span class="dot"></span>FAQ</p>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Where do you offer mobile detailing?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>We're based in Plainview, Texas and travel about 60 miles in any direction. We'll come to your home or your work. Not sure you're in range? Call or text and ask.</p>
+          </details>
+          <details>
+            <summary>How do I book?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>Send a request with the booking form, or call or text (806) 292-6554. We'll get back to you to confirm a time.</p>
+          </details>
+          <details>
+            <summary>What are your hours?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>We're open every day of the week, 8am to 5pm.</p>
+          </details>
+          <details>
+            <summary>What kinds of vehicles do you detail?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>Cars, trucks and SUVs. Let us know your vehicle's year, make and model when you book.</p>
+          </details>
+          <details>
+            <summary>How much does paint correction cost?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>Paint correction is priced by vehicle size and paint condition, so we quote it once we see your vehicle. Request a quote with the booking form.</p>
+          </details>
+          <details>
+            <summary>How long does the premium wax last?<span class="faq-icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <p>The premium wax included with our premium detail typically lasts 1–2 months.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready for a vehicle that looks freshly detailed?</h2>
+            <p>Book a mobile detail at your home or work anywhere around Plainview.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#book" class="btn btn-primary btn-lg">Book a detail <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="tel:+18062926554" class="btn btn-ghost-dark btn-lg"><svg class="icon"><use href="#i-phone"/></svg>Call or text</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer container">
-    <span>© <span id="year">2026</span> Ant's Mobile Detailing · Plainview, Texas</span>
-    <span>(806) 292-6554 · villarrealanthony42@gmail.com</span>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="media/logo-chrome.png" alt="Ant's Mobile Detailing" width="900" height="440" loading="lazy">
+        <p>Mobile washes, full details and paint correction at your home or work, across Plainview and about 60 miles around.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+18062926554">(806) 292-6554</a></li>
+          <li><a href="mailto:villarrealanthony42@gmail.com">villarrealanthony42@gmail.com</a></li>
+          <li>Plainview, Texas</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#pricing">Basic wash</a></li>
+          <li><a href="#pricing">Standard detail</a></li>
+          <li><a href="#pricing">Premium detail</a></li>
+          <li><a href="#pricing">Paint correction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Every day</li>
+          <li>8am – 5pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Ant's Mobile Detailing. All rights reserved.</span>
+      <span><a href="#faq">FAQ</a> · <a href="#book">Book</a> · Plainview, Texas</span>
+    </div>
   </footer>
 
   <script src="main.js"></script>
