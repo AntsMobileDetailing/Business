@@ -101,16 +101,6 @@ serviceSelect.addEventListener('change', () => {
   if (match) selectPackage(match);
 });
 
-// Reviews: reveal the rest on request
-const moreReviews = document.getElementById('more-reviews');
-const reviewList = document.getElementById('review-list');
-moreReviews.addEventListener('click', () => {
-  const open = reviewList.classList.toggle('show-all');
-  moreReviews.setAttribute('aria-expanded', String(open));
-  moreReviews.textContent = open ? 'Show fewer reviews' : 'Show more reviews';
-  if (!open) reviewList.scrollIntoView({ block: 'start' });
-});
-
 // Highlight today's row in the hours table
 const todayRow = document.querySelector(`.hours tr[data-day="${new Date().getDay()}"]`);
 if (todayRow) todayRow.classList.add('today');
