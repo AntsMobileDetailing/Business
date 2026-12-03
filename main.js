@@ -5,6 +5,62 @@
 const BOOKING_EMAIL = 'villarrealanthony42@gmail.com';
 const ENDPOINT = `https://formsubmit.co/ajax/${BOOKING_EMAIL}`;
 
+// Google Calendar: paste the web app URL of the Apps Script in
+// apps-script/booking-calendar.gs here (setup steps: apps-script/README.md).
+// While it's empty, bookings still arrive by email with an "Add to Google
+// Calendar" link.
+const CALENDAR_WEBHOOK = '';
+const TIMEZONE = 'America/Chicago';
+
+// Hours for each "Preferred time" choice (24-hour clock, Central time).
+// "Flexible" has no hours, so it becomes an all-day event.
+const TIME_WINDOWS = [
+  [/^Afternoon/, 14, 17],
+  [/^Morning/, 8, 11],
+  [/^Midday/, 11, 14],
+  [/^Evening/, 17, 20],
+  [/^Late night/, 20, 23],
+];
+
+function bookingWindow(dateStr, timeLabel) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return null;
+  const w = TIME_WINDOWS.find(([re]) => re.test(timeLabel || ''));
+  if (!w) return null;
+  const pad = (n) => String(n).padStart(2, '0');
+  return { start: `${dateStr}T${pad(w[1])}:00`, end: `${dateStr}T${pad(w[2])}:00` };
+}
+
+function bookingTitle(data) {
+  return `Booking request: ${(data.Service || '').split(' — ')[0]} — ${data.Name || ''}`.trim();
+}
+
+function bookingDetails(data) {
+  const fields = ['Name', 'Phone', 'email', 'Vehicle', 'Vehicle type', 'Service', 'Add-ons', 'Estimated total',
+    'Preferred time', 'Last detail date', 'Location', 'Notes'];
+  return fields
+    .filter((k) => data[k])
+    .map((k) => `${k === 'email' ? 'Email' : k}: ${data[k]}`)
+    .join('\n');
+}
+
+// A link that opens Google Calendar with the booking filled in
+function calendarLink(data, win) {
+  const compact = (s) => s.replace(/[-:]/g, '');
+  let dates;
+  if (win) {
+    dates = `${compact(win.start)}00/${compact(win.end)}00`;
+  } else {
+    const [y, m, d] = data['Preferred date'].split('-').map(Number);
+    const next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+    dates = `${compact(data['Preferred date'])}/${compact(next)}`;
+  }
+  const params = new URLSearchParams({
+    action: 'TEMPLATE', text: bookingTitle(data), dates, ctz: TIMEZONE,
+    details: bookingDetails(data), location: data.Location || '',
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const form = document.getElementById('booking-form');
@@ -164,10 +220,13 @@ form.addEventListener('submit', async (event) => {
 
   const data = Object.fromEntries(new FormData(form));
   if (data._honey) return; // bot
+  delete data._honey;
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   button.textContent = 'Sending…';
+
+  const win = bookingWindow(data['Preferred date'], data['Preferred time']);
 
   try {
     const response = await fetch(ENDPOINT, {
@@ -175,6 +234,7 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         ...data,
+        'Add to Google Calendar': calendarLink(data, win),
         _subject: `New booking request: ${data.Service}${data['Add-ons'] !== 'None' ? ' + add-ons' : ''} on ${data['Preferred date']}`,
         _template: 'table',
         _captcha: 'false',
@@ -182,6 +242,23 @@ form.addEventListener('submit', async (event) => {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || String(result.success) === 'false') throw new Error(result.message || response.statusText);
+
+    // Best effort: add the booking to Google Calendar. The email above is the
+    // record, so a calendar hiccup never blocks the customer.
+    if (CALENDAR_WEBHOOK) {
+      fetch(CALENDAR_WEBHOOK, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({
+          date: data['Preferred date'],
+          start: win ? win.start : '',
+          end: win ? win.end : '',
+          title: bookingTitle(data),
+          details: bookingDetails(data),
+          location: data.Location || '',
+        }),
+      }).catch(() => {});
+    }
 
     form.hidden = true;
     sent.hidden = false;
